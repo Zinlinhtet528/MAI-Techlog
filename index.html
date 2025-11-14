@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ⭐ NEW: Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- ⭐ NEW: iOS support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(145deg, #0d0f15, #1b1f2a, #111520);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            color: white;
+        }
+
+        #passwordScreen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #0d0f15;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        #passwordScreen input {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #6a00ff;
+            width: 70%;
+            text-align: center;
+            background: rgba(255,255,255,0.15);
+            color: white;
+        }
+
+        #passwordScreen button {
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #6a00ff, #4e1eff);
+            border: none;
+            color: white;
+            font-size: 16px;
+        }
+
+        .shake { animation: shake 0.25s linear; }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        .container {
+            width: 95%;
+            max-width: 480px;
+            background: rgba(255,255,255,0.05);
+            padding: 18px;
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5),
+                        inset 0 0 12px rgba(255,255,255,0.03);
+            margin-bottom: 30px;
+            opacity: 0;
+            transition: opacity .6s ease;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            text-align: center;
+            font-size: 14px;
+            color: #e8e8e8;
+        }
+
+        th {
+            background: rgba(255,255,255,0.08);
+            padding: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            font-weight: bold;
+        }
+
+        td {
+            padding: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.10);
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+
+        tr td:first-child,
+        tr th:first-child {
+            border-left: 1px solid rgba(255,255,255,0.06);
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        input:disabled {
+            background: rgba(255,255,255,0.08);
+            color: #ccc;
+        }
+
+        .button-main {
+            width: 100%;
+            padding: 14px;
+            margin-top: 18px;
+            font-size: 17px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            background: linear-gradient(135deg, #6a00ff, #4e1eff, #3800d6);
+            box-shadow: 0 4px 12px rgba(80,0,255,0.45);
+        }
+
+        .button-main:active { transform: scale(0.98); }
+
+        .footer {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+            color: white;
+            text-shadow: 0 0 8px #b279ff, 0 0 14px #8a3dff;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="passwordScreen">
+    <h2 style="color:white;">Enter Password</h2>
+    <input type="password" id="passInput" placeholder="Password">
+    <button onclick="checkPass()">Unlock</button>
+</div>
+
+<div class="container" id="appContent">
+
+    <table>
+        <thead>
+            <tr>
+                <th rowspan="2">TANK / ENTRY</th>
+                <th colspan="3">FUEL DISTRIBUTION (KG)</th>
+            </tr>
+            <tr>
+                <th>IN TANK</th>
+                <th>ACTUAL UPLIFT</th>
+                <th>DEPARTURE</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>LH</td>
+                <td><input type="number" id="intank_lh"></td>
+                <td><input type="number" id="uplift_lh" disabled></td>
+                <td><input type="number" id="dep_lh"></td>
+            </tr>
+
+            <tr>
+                <td>CENTER</td>
+                <td><input type="number" id="intank_center"></td>
+                <td><input type="number" id="uplift_center" disabled></td>
+                <td><input type="number" id="dep_center"></td>
+            </tr>
+
+            <tr>
+                <td>RH</td>
+                <td><input type="number" id="intank_rh"></td>
+                <td><input type="number" id="uplift_rh" disabled></td>
+                <td><input type="number" id="dep_rh"></td>
+            </tr>
+
+            <tr>
+                <td><b>TOTAL</b></td>
+                <td><input type="number" id="intank_total" disabled></td>
+                <td><input type="number" id="uplift_total" disabled></td>
+                <td><input type="number" id="dep_total" disabled></td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <button class="button-main" onclick="calc()">Calculate Fuel</button>
+
+    <table style="margin-top: 25px;">
+        <tbody>
+
+            <tr>
+                <th colspan="4" style="background:rgba(255,255,255,0.08)">UPLIFT CONVERSION</th>
+            </tr>
+
+            <tr>
+                <td><b>UPLIFT SG</b></td>
+                <td colspan="3"><input type="number" id="uplift_sg" step="0.0001"></td>
+            </tr>
+
+            <tr>
+                <td><b>CAL UPLIFT IN KG</b></td>
+                <td colspan="3"><input type="number" id="uplift_kg" step="0.0001"></td>
+            </tr>
+
+            <tr>
+                <td><b>LITERS / GALLONS</b></td>
+                <td colspan="3"><input type="number" id="liters_gallons" step="0.0001" disabled></td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <button class="button-main" onclick="calcLitre()">Calculate Liters/Gallons</button>
+
+    <div class="footer">Coded By Zin Lin Htet</div>
+</div>
+
+<script>
+function checkPass() {
+    let input = document.getElementById("passInput");
+
+    if (input.value === "zinlinhtet") {
+        document.getElementById("passwordScreen").style.display = "none";
+        document.getElementById("appContent").style.opacity = "1";
+    } else {
+        input.classList.add("shake");
+        setTimeout(() => input.classList.remove("shake"), 300);
+    }
+}
+
+function calc() {
+    let lh_in = Number(document.getElementById("intank_lh").value);
+    let lh_dep = Number(document.getElementById("dep_lh").value);
+    document.getElementById("uplift_lh").value = lh_dep - lh_in;
+
+    let cen_in = Number(document.getElementById("intank_center").value);
+    let cen_dep = Number(document.getElementById("dep_center").value);
+    document.getElementById("uplift_center").value = cen_dep - cen_in;
+
+    let rh_in = Number(document.getElementById("intank_rh").value);
+    let rh_dep = Number(document.getElementById("dep_rh").value);
+    document.getElementById("uplift_rh").value = rh_dep - rh_in;
+
+    document.getElementById("intank_total").value = lh_in + cen_in + rh_in;
+    document.getElementById("dep_total").value = lh_dep + cen_dep + rh_dep;
+    document.getElementById("uplift_total").value =
+        (lh_dep - lh_in) + (cen_dep - cen_in) + (rh_dep - rh_in);
+}
+
+function calcLitre() {
+    let sg = Number(document.getElementById("uplift_sg").value);
+    let kg = Number(document.getElementById("uplift_kg").value);
+
+    if (sg === 0) {
+        document.getElementById("liters_gallons").value = "Error";
+        return;
+    }
+
+    let result = kg / sg;
+
+    document.getElementById("liters_gallons").value = result.toFixed(4);
+}
+</script>
+
+<!-- ⭐ NEW: Register service worker -->
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
