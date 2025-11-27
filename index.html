@@ -3,14 +3,6 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- ⭐ NEW: Manifest -->
-    <link rel="manifest" href="manifest.json">
-
-    <!-- ⭐ NEW: iOS support -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <link rel="apple-touch-icon" href="icon-192.png">
-
     <style>
         body {
             margin: 0;
@@ -22,6 +14,7 @@
             color: white;
         }
 
+        /* PASSWORD SCREEN */
         #passwordScreen {
             position: fixed;
             top: 0; left: 0;
@@ -52,9 +45,12 @@
             border: none;
             color: white;
             font-size: 16px;
+            cursor: pointer;
         }
 
-        .shake { animation: shake 0.25s linear; }
+        .shake {
+            animation: shake 0.25s linear;
+        }
         @keyframes shake {
             0% { transform: translateX(0); }
             25% { transform: translateX(-5px); }
@@ -99,11 +95,6 @@
             border-right: 1px solid rgba(255,255,255,0.06);
         }
 
-        tr td:first-child,
-        tr th:first-child {
-            border-left: 1px solid rgba(255,255,255,0.06);
-        }
-
         input {
             width: 100%;
             padding: 8px;
@@ -130,9 +121,12 @@
             color: white;
             background: linear-gradient(135deg, #6a00ff, #4e1eff, #3800d6);
             box-shadow: 0 4px 12px rgba(80,0,255,0.45);
+            cursor: pointer;
         }
 
-        .button-main:active { transform: scale(0.98); }
+        .button-main:active {
+            transform: scale(0.98);
+        }
 
         .footer {
             margin-top: 18px;
@@ -141,20 +135,185 @@
             color: white;
             text-shadow: 0 0 8px #b279ff, 0 0 14px #8a3dff;
         }
+
+        /* ===== AIRCRAFT / TIME / DUTY SECTION (SIMPLE DARK BLUE PANEL) ===== */
+
+        .section-title {
+            margin-top: 28px;
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .toggle-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.8);
+            background: rgba(15,23,42,0.9);
+            color: #e5e7eb;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .toggle-btn:active {
+            transform: scale(0.98);
+        }
+
+        .panel {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 14px;
+            background: rgba(15,23,42,0.8);
+            border: 1px solid rgba(148,163,184,0.5);
+        }
+
+        .panel h2 {
+            font-size: 16px;
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .row-flex {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .row-flex label {
+            min-width: 65px;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .sub-btn {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 0;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-primary-mini {
+            background:#2563eb;
+            color:white;
+        }
+
+        .btn-ghost-mini {
+            background:transparent;
+            color:#e5e7eb;
+            border:1px solid #64748b;
+        }
+
+        .result-text {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .aircraft-btn {
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 0;
+            cursor: pointer;
+            background: #111827;
+            color: #e5e7eb;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .aircraft-btn:hover {
+            background: #1f2937;
+        }
+
+        .aircraft-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .aircraft-table th,
+        .aircraft-table td {
+            border: 1px solid #4b5563;
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        .aircraft-table th {
+            background: #0f172a;
+        }
+
+        .page-mini { display: none; }
+        .page-mini.active { display: block; }
+
+        .back-mini {
+            margin-top: 12px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #64748b;
+            background: transparent;
+            color: #e5e7eb;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* Duty Roster vertical cards */
+        .duty-result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(148,163,184,0.6);
+            background: rgba(15,23,42,0.7);
+            font-size: 13px;
+            text-align: left;
+        }
+        .shift-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .shift-box {
+            border-radius: 10px;
+            padding: 10px;
+            background: rgba(15,23,42,0.85);
+            border: 1px solid #4b5563;
+        }
+        .shift-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #66c2ff;
+        }
+        .shift-box ul {
+            padding-left: 18px;
+            margin: 0;
+            font-size: 13px;
+        }
     </style>
 </head>
 
 <body>
 
-<!-- PASSWORD -->
+<!-- PASSWORD OVERLAY -->
 <div id="passwordScreen">
     <h2 style="color:white;">Enter Password</h2>
     <input type="password" id="passInput" placeholder="Password">
     <button onclick="checkPass()">Unlock</button>
 </div>
 
+
 <div class="container" id="appContent">
 
+    <!-- ================== FUEL DISTRIBUTION ================== -->
     <table>
         <thead>
             <tr>
@@ -203,37 +362,177 @@
 
     <button class="button-main" onclick="calc()">Calculate Fuel</button>
 
-    <table style="margin-top: 25px;">
-        <tbody>
+    <!-- ================== UPLIFT CONVERSION ================== -->
+   <!-- EXTRA ENTRIES ABOVE LITERS/GALLONS BUTTON -->
+<table style="margin-top: 25px;">
+    <tbody>
 
-            <tr>
-                <th colspan="4" style="background:rgba(255,255,255,0.08)">UPLIFT CONVERSION</th>
-            </tr>
+        <tr>
+            <td><b>FUEL SUPPLIER</b></td>
+            <td colspan="3"><input type="text" id="fuel_supplier"></td>
+        </tr>
 
-            <tr>
-                <td><b>UPLIFT SG</b></td>
-                <td colspan="3"><input type="number" id="uplift_sg" step="0.0001"></td>
-            </tr>
+        <tr>
+            <td><b>RECEPT NO</b></td>
+            <td colspan="3"><input type="text" id="recept_no"></td>
+        </tr>
 
-            <tr>
-                <td><b>CAL UPLIFT IN KG</b></td>
-                <td colspan="3"><input type="number" id="uplift_kg" step="0.0001"></td>
-            </tr>
+        <tr>
+            <th colspan="4" style="background:rgba(255,255,255,0.08)">
+                UPLIFT CONVERSION
+            </th>
+        </tr>
 
-            <tr>
-                <td><b>LITERS / GALLONS</b></td>
-                <td colspan="3"><input type="number" id="liters_gallons" step="0.0001" disabled></td>
-            </tr>
+        <tr>
+            <td><b>UPLIFT SG</b></td>
+            <td colspan="3"><input type="number" id="uplift_sg" step="0.0001"></td>
+        </tr>
 
-        </tbody>
-    </table>
+        <tr>
+            <td><b>LITERS / GALLONS</b></td>
+            <td colspan="3"><input type="number" id="liters_gallons" step="0.0001"></td>
+        </tr>
+
+        <tr>
+            <td><b>RESULT (KG)</b></td>
+            <td colspan="3"><input type="number" id="uplift_kg" disabled></td>
+        </tr>
+
+    </tbody>
+</table>
+
 
     <button class="button-main" onclick="calcLitre()">Calculate Liters/Gallons</button>
 
+    <!-- ================== AIRCRAFT / TIME / DUTY SECTION TOGGLE ================== -->
+
+    <h3 class="section-title">Extra Tools</h3>
+    <button class="toggle-btn" onclick="toggleTools()">
+        ✈ Show / Hide Aircraft & Time & Duty
+    </button>
+
+    <div id="toolsPanel" class="panel" style="display:none;">
+
+        <!-- SMALL NAV INSIDE PANEL -->
+        <div style="display:flex; gap:8px; margin-bottom:12px; justify-content:center; flex-wrap:wrap;">
+            <button class="sub-btn btn-primary-mini" onclick="showMiniPage('mini-time')">⏱ Time Calc</button>
+            <button class="sub-btn btn-primary-mini" onclick="showMiniPage('mini-aircraft-list')">✈ Aircraft List</button>
+            <button class="sub-btn btn-primary-mini" onclick="showMiniPage('mini-duty')">📋 Duty Roster</button>
+        </div>
+
+        <!-- TIME CALCULATOR PAGE -->
+        <div id="mini-time" class="page-mini active">
+            <h2>Hours & Minutes — Add / Subtract</h2>
+
+            <div class="row-flex">
+                <label>Time A</label>
+                <input id="aHours" type="number" placeholder="Hours" />
+                <input id="aMinutes" type="number" placeholder="Minutes" />
+            </div>
+
+            <div class="row-flex">
+                <label>Time B</label>
+                <input id="bHours" type="number" placeholder="Hours" />
+                <input id="bMinutes" type="number" placeholder="Minutes" />
+            </div>
+
+            <div class="row-flex" style="justify-content:center;">
+                <button class="sub-btn btn-primary-mini" id="addBtn">➕ Add</button>
+                <button class="sub-btn btn-primary-mini" id="subBtn">➖ Subtract</button>
+                <button class="sub-btn btn-ghost-mini" id="clearBtn">Clear</button>
+            </div>
+
+            <div id="result" class="result-text">Result: —</div>
+        </div>
+
+        <!-- AIRCRAFT LIST PAGE -->
+        <div id="mini-aircraft-list" class="page-mini">
+            <h2>Aircraft List</h2>
+
+            <button class="aircraft-btn" onclick="openAircraft('XY-ALK')">XY-ALK</button>
+            <button class="aircraft-btn" onclick="openAircraft('XY-AGR')">XY-AGR</button>
+            <button class="aircraft-btn" onclick="openAircraft('XY-AGV')">XY-AGV</button>
+            <button class="aircraft-btn" onclick="openAircraft('XY-ALJ')">XY-ALJ</button>
+            <button class="aircraft-btn" onclick="openAircraft('XY-ALN')">XY-ALN</button>
+            <button class="aircraft-btn" onclick="openAircraft('XY-ALT')">XY-ALT</button>
+            <button class="aircraft-btn" onclick="openAircraft('XY-ALY')">XY-ALY</button>
+            <button class="aircraft-btn" onclick="openAircraft('XY-ALZ')">XY-ALZ</button>
+        </div>
+
+        <!-- AIRCRAFT STATUS PAGE -->
+        <div id="mini-aircraft-info" class="page-mini">
+            <h2 id="aircraft-title">Aircraft</h2>
+            <div id="aircraft-text">Loading…</div>
+            <button class="back-mini" onclick="showMiniPage('mini-aircraft-list')">← Back to List</button>
+        </div>
+
+        <!-- DUTY ROSTER PAGE -->
+        <div id="mini-duty" class="page-mini">
+            <h2>Duty Roster System (A, B, C, D)</h2>
+
+            <div class="row-flex" style="justify-content:center;">
+                <button class="sub-btn btn-primary-mini" onclick="showTodayDuty()">Today Duty</button>
+            </div>
+
+            <div class="row-flex" style="justify-content:center;">
+                <label>Date</label>
+                <input type="date" id="userDate">
+                <button class="sub-btn btn-ghost-mini" onclick="showSelectedDateDuty()">Enter</button>
+            </div>
+
+            <div id="output" class="duty-result">
+                <b>Date:</b> —<br><br>
+                <b>Shift A:</b> —<br>
+                <b>Shift B:</b> —<br>
+                <b>Shift C:</b> —<br>
+                <b>Shift D:</b> —<br>
+            </div>
+
+            <h3 style="font-size:14px; margin-top:14px; text-align:left;">Duty Staff List</h3>
+
+            <div class="shift-list">
+                <div class="shift-box">
+                    <div class="shift-title">Shift A</div>
+                    <ul>
+                        <li>Kyaw Zin Latt</li>
+                        
+                    </ul>
+                </div>
+
+                <div class="shift-box">
+                    <div class="shift-title">Shift B</div>
+                    <ul>
+                        <li>Kyaw Myo Htet</li>
+                       
+                    </ul>
+                </div>
+
+                <div class="shift-box">
+                    <div class="shift-title">Shift C</div>
+                    <ul>
+                        <li>Win Zaw Than</li>
+                        
+                    </ul>
+                </div>
+
+                <div class="shift-box">
+                    <div class="shift-title">Shift D</div>
+                    <ul>
+                        <li>Thet Naing</li>
+                     
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
     <div class="footer">Coded By Zin Lin Htet</div>
+
 </div>
 
 <script>
+/* PASSWORD CHECK */
 function checkPass() {
     let input = document.getElementById("passInput");
 
@@ -246,6 +545,7 @@ function checkPass() {
     }
 }
 
+/* FUEL CALCULATION */
 function calc() {
     let lh_in = Number(document.getElementById("intank_lh").value);
     let lh_dep = Number(document.getElementById("dep_lh").value);
@@ -265,25 +565,155 @@ function calc() {
         (lh_dep - lh_in) + (cen_dep - cen_in) + (rh_dep - rh_in);
 }
 
+/* NEW UPLIFT CONVERSION: KG = LITERS * SG */
 function calcLitre() {
     let sg = Number(document.getElementById("uplift_sg").value);
-    let kg = Number(document.getElementById("uplift_kg").value);
+    let liter = Number(document.getElementById("liters_gallons").value);
 
-    if (sg === 0) {
-        document.getElementById("liters_gallons").value = "Error";
+    if (sg === 0 || liter === 0) {
+        document.getElementById("uplift_kg").value = "Error";
         return;
     }
 
-    let result = kg / sg;
+    let resultKG = liter * sg;
 
-    document.getElementById("liters_gallons").value = result.toFixed(4);
+    document.getElementById("uplift_kg").value = resultKG.toFixed(4);
 }
-</script>
 
-<!-- ⭐ NEW: Register service worker -->
-<script>
-if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("service-worker.js");
+/* TOGGLE EXTRA TOOLS PANEL */
+function toggleTools() {
+    const panel = document.getElementById("toolsPanel");
+    panel.style.display = (panel.style.display === "none" || panel.style.display === "") ? "block" : "none";
+}
+
+/* MINI PAGE NAVIGATION (TIME / AIRCRAFT / DUTY) */
+function showMiniPage(id) {
+    document.querySelectorAll('.page-mini').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+/* =============== TIME CALCULATOR LOGIC =============== */
+const el = id => document.getElementById(id);
+
+function toTotalMinutes(h,m){return (Number(h)||0)*60 + (Number(m)||0)}
+function format(total){
+  const s = total<0?'-':'';
+  const a = Math.abs(total);
+  return `${s}${Math.floor(a/60)} hr ${a%60} min`;
+}
+
+document.getElementById("addBtn").onclick = ()=>{
+  const t = toTotalMinutes(el("aHours").value, el("aMinutes").value) +
+            toTotalMinutes(el("bHours").value, el("bMinutes").value);
+  el("result").innerText = "Result: " + format(t);
+};
+
+document.getElementById("subBtn").onclick = ()=>{
+  const t = toTotalMinutes(el("aHours").value, el("aMinutes").value) -
+            toTotalMinutes(el("bHours").value, el("bMinutes").value);
+  el("result").innerText = "Result: " + format(t);
+};
+
+document.getElementById("clearBtn").onclick = ()=>{
+  ['aHours','aMinutes','bHours','bMinutes'].forEach(i=>el(i).value="");
+  el("result").innerText="Result: —";
+};
+
+/* =============== AIRCRAFT STATUS (GOOGLE SHEETS) =============== */
+
+const API_URL = "https://script.google.com/macros/s/AKfycbyzwCimZ50QMaLZH-PDjtPFY-cx9c-oTkhp_FbaHzmYUqx8RgamHI7bDrfEIwR1iLP9/exec";
+
+async function loadStatus(reg){
+  document.getElementById("aircraft-text").innerHTML = "Loading...";
+
+  try {
+    const res = await fetch(API_URL);
+    const rows = await res.json();
+
+    const row = rows.find(r => r[0] === reg);
+    if (!row){
+      document.getElementById("aircraft-text").innerHTML = "No data found";
+      return;
+    }
+
+    document.getElementById("aircraft-text").innerHTML = `
+      <table class="aircraft-table">
+        <tr><th>REG</th><td>${row[0]}</td></tr>
+        <tr><th>Status</th><td>${row[1] || ''}</td></tr>
+        <tr><th>Remarks</th><td>${row[2] || ''}</td></tr>
+        <tr><th>Updated By</th><td>${row[3] || ''}</td></tr>
+        <tr><th>Updated At</th><td>${row[4] || ''}</td></tr>
+      </table>
+
+      <h3 style="margin-top:12px;font-size:14px;">Update Status</h3>
+      <input id="newStatus" type="text" placeholder="Enter status" /><br><br>
+      <input id="newRemarks" type="text" placeholder="Enter remarks" /><br><br>
+      <button class="sub-btn btn-primary-mini" onclick="updateStatus('${row[0]}')">Update</button>
+    `;
+  } catch(e) {
+    document.getElementById("aircraft-text").innerHTML = "Error loading data";
+  }
+}
+
+async function updateStatus(reg){
+  const status = document.getElementById("newStatus").value;
+  const remarks = document.getElementById("newRemarks").value;
+
+  await fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({ reg, status, remarks, user: "SYSTEM" })
+  });
+
+  alert("Updated Successfully!");
+  loadStatus(reg);
+}
+
+function openAircraft(name){
+  document.getElementById('aircraft-title').innerText = name;
+  loadStatus(name);
+  showMiniPage('mini-aircraft-info');
+}
+
+/* =============== DUTY ROSTER LOGIC =============== */
+
+const baseDate = new Date("2025-11-18");
+const rotation = ["Day", "Night", "Off", "H-Duty"];
+
+function getDuty(date) {
+    const diff = Math.floor((date - baseDate) / (1000 * 60 * 60 * 24));
+    const index = ((diff % 4) + 4) % 4;
+
+    return {
+        A: rotation[index],
+        B: rotation[(index + 1) % 4],
+        C: rotation[(index + 2) % 4],
+        D: rotation[(index + 3) % 4]
+    };
+}
+
+function displayDuty(date, duty) {
+    const d = date.toISOString().split('T')[0];
+    document.getElementById("output").innerHTML =
+        `<b>Date:</b> ${d}<br><br>
+         <b>Shift A:</b> ${duty.A}<br>
+         <b>Shift B:</b> ${duty.B}<br>
+         <b>Shift C:</b> ${duty.C}<br>
+         <b>Shift D:</b> ${duty.D}<br>`;
+}
+
+function showTodayDuty() {
+    const today = new Date();
+    displayDuty(today, getDuty(today));
+}
+
+function showSelectedDateDuty() {
+    const val = document.getElementById("userDate").value;
+    if (!val) {
+        alert("Please select a date.");
+        return;
+    }
+    const date = new Date(val);
+    displayDuty(date, getDuty(date));
 }
 </script>
 
